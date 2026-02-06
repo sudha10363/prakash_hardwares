@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakash Hardwares Pallikaranai | Instant WhatsApp Quotes & Live Stock</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #8B1538; --gold: #FFD700; --dark: #1a1a2e; --light: #f8f9fa; --success: #25D366; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--dark); }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; padding: 1rem 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-box { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold), #FFA500); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); font-size: 24px; }
+        .logo-text h1 { font-size: 1.4rem; color: var(--primary); line-height: 1.2; }
+        .logo-text small { font-size: 0.7rem; color: #666; }
+        .live-badge { display: flex; align-items: center; gap: 5px; padding: 5px 12px; background: #e8f5e9; border-radius: 20px; font-size: 0.8rem; color: #2e7d32; font-weight: 600; }
+        .live-dot { width: 8px; height: 8px; background: #25D366; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; }
+        .btn-whatsapp { background: var(--success); color: white; padding: 0.7rem 1.2rem; border-radius: 25px; text-decoration: none; font-weight: 600; }
+
+        /* Hero */
+        .hero { margin-top: 80px; background: linear-gradient(135deg, var(--primary) 0%, #6B0F28 100%); color: white; padding: 4rem 2rem; }
+        .hero-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero h2 span { color: var(--gold); }
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--gold); color: var(--primary); padding: 1rem 2rem; border-radius: 10px; text-decoration: none; font-weight: bold; }
+        .btn-secondary { background: white; color: var(--primary); padding: 1rem 2rem; border-radius: 10px; text-decoration: none; font-weight: bold; }
+        .hero-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+        .h-feature { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .h-feature i { font-size: 1.5rem; color: var(--gold); }
+
+        /* Calculator Section */
+        .calculator { padding: 4rem 2rem; background: var(--light); }
+        .calc-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .calc-box { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .calc-box h3 { margin-bottom: 1.5rem; color: var(--primary); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group select, .form-group input { width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; }
+        .calc-result { background: var(--primary); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; margin-top: 1rem; }
+        .calc-result h2 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .btn-calc { width: 100%; padding: 1rem; background: var(--success); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: bold; margin-top: 1rem; cursor: pointer; }
+
+        /* Products */
+        .products { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 2rem; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .filters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.6rem 1.2rem; border: 2px solid var(--primary); background: white; color: var(--primary); border-radius: 25px; cursor: pointer; font-weight: 600; }
+        .filter-btn.active { background: var(--primary); color: white; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--primary); position: relative; }
+        .stock-tag { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        .stock-tag.in { background: #e8f5e9; color: #2e7d32; }
+        .stock-tag.low { background: #fff3e0; color: #ef6c00; }
+        .product-info { padding: 1.5rem; }
+        .product-brand { color: var(--primary); font-weight: bold; font-size: 0.85rem; text-transform: uppercase; }
+        .product-name { font-size: 1.1rem; font-weight: bold; margin: 0.5rem 0; }
+        .product-specs { color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #eee; }
+        .price { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .btn-order { background: var(--success); color: white; border: none; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+        /* Stats */
+        .stats { padding: 4rem 2rem; background: var(--primary); color: white; }
+        .stats-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat-item h3 { font-size: 3rem; color: var(--gold); margin-bottom: 0.5rem; }
+
+        /* Contact */
+        .contact { padding: 4rem 2rem; background: var(--dark); color: white; }
+        .contact-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info h2 { margin-bottom: 1rem; }
+        .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .contact-item i { font-size: 1.5rem; color: var(--gold); }
+
+        /* Footer */
+        footer { background: #000; color: white; padding: 2rem; text-align: center; }
+
+        /* WhatsApp Float */
+        .wa-float { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; text-decoration: none; box-shadow: 0 5px 20px rgba(37,211,102,0.4); animation: wa-bounce 2s infinite; }
+        @keyframes wa-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        @media (max-width: 768px) {
+            .hero-container, .calc-container, .contact-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h2 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-box">P</div>
+                <div class="logo-text">
+                    <h1>Prakash Hardwares</h1>
+                    <small>Pallikaranai, Chennai</small>
+                </div>
+            </a>
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                <span>Open Now</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="https://wa.me/917010100103" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Get Quote
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div>
+                <h2>Chennai's Only <span>Smart Hardware</span> Store</h2>
+                <p>Get instant WhatsApp quotes, check live stock availability, and calculate project costs in seconds. No other Prakash Hardwares offers this.</p>
+                <div class="hero-btns">
+                    <a href="#calculator" class="btn-primary">Calculate Project Cost</a>
+                    <a href="https://wa.me/917010100103" class="btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="hero-features">
+                    <div class="h-feature">
+                        <i class="fas fa-calculator"></i>
+                        <div>
+                            <strong>Instant Project Estimates</strong>
+                            <p>Paint, plumbing, electrical costs in seconds</p>
+                        </div>
+                    </div>
+                    <div class="h-feature">
+                        <i class="fas fa-boxes"></i>
+                        <div>
+                            <strong>Live Stock Status</strong>
+                            <p>See availability before you visit</p>
+                        </div>
+                    </div>
+                    <div class="h-feature">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <strong>2-Minute WhatsApp Quotes</strong>
+                            <p>Order without calling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <i class="fas fa-store" style="font-size: 10rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="calculator" id="calculator">
+        <div class="calc-container">
+            <div>
+                <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Project Cost Calculator</h2>
+                <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">Other hardware stores make you wait hours for quotes. Get your estimate instantly and send to WhatsApp.</p>
+                <ul style="list-style: none; line-height: 2;">
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Paint quantity & cost calculator</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Plumbing material estimates</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Electrical wiring costs</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--success);"></i> Tile & flooring estimates</li>
+                </ul>
+            </div>
+            <div class="calc-box">
+                <h3><i class="fas fa-calculator"></i> Calculate Your Project</h3>
+                <div class="form-group">
+                    <label>Project Type</label>
+                    <select id="projectType">
+                        <option value="paint">House Painting</option>
+                        <option value="plumbing">Bathroom Plumbing</option>
+                        <option value="electrical">Electrical Wiring</option>
+                        <option value="tiles">Tile Installation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Area (sq ft)</label>
+                    <input type="number" id="areaSize" placeholder="e.g. 1000">
+                </div>
+                <div class="form-group">
+                    <label>Quality Level</label>
+                    <select id="quality">
+                        <option value="1">Standard</option>
+                        <option value="1.5">Premium</option>
+                        <option value="2.5">Luxury</option>
+                    </select>
+                </div>
+                <div class="calc-result">
+                    <small>Estimated Cost</small>
+                    <h2 id="estimate">₹0</h2>
+                </div>
+                <button class="btn-calc" onclick="sendQuote()">
+                    <i class="fab fa-whatsapp"></i> Send Quote to WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2>Products with Live Stock Status</h2>
+            <p style="color: #666;">Green = In Stock | Orange = Low Stock | Order directly on WhatsApp</p>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filter('all')">All</button>
+            <button class="filter-btn" onclick="filter('paint')">Paints</button>
+            <button class="filter-btn" onclick="filter('tools')">Tools</button>
+            <button class="filter-btn" onclick="filter('plumbing')">Plumbing</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <div class="product-card" data-category="paint">
+                <div class="product-img">
+                    <i class="fas fa-paint-roller"></i>
+                    <span class="stock-tag in">In Stock</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Asian Paints</div>
+                    <div class="product-name">Ace Exterior Emulsion</div>
+                    <div class="product-specs">4 Litres | Weather Proof | Matt</div>
+                    <div class="product-footer">
+                        <span class="price">₹1,250</span>
+                        <button class="btn-order" onclick="order('Asian Paints Ace 4L', '1250')">Order</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="tools">
+                <div class="product-img">
+                    <i class="fas fa-tools"></i>
+                    <span class="stock-tag in">In Stock</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Bosch</div>
+                    <div class="product-name">Professional Drill Machine</div>
+                    <div class="product-specs">10mm | 500W | Reversible</div>
+                    <div class="product-footer">
+                        <span class="price">₹2,850</span>
+                        <button class="btn-order" onclick="order('Bosch Drill 10mm', '2850')">Order</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="paint">
+                <div class="product-img">
+                    <i class="fas fa-fill-drip"></i>
+                    <span class="stock-tag low">Low Stock</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Fevicol</div>
+                    <div class="product-name">SR 998 Synthetic Resin</div>
+                    <div class="product-specs">5kg | Wood Adhesive</div>
+                    <div class="product-footer">
+                        <span class="price">₹850</span>
+                        <button class="btn-order" onclick="order('Fevicol SR 998 5kg', '850')">Order</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card" data-category="plumbing">
+                <div class="product-img">
+                    <i class="fas fa-faucet"></i>
+                    <span class="stock-tag in">In Stock</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-brand">Ruba</div>
+                    <div class="product-name">Brass Bib Cock</div>
+                    <div class="product-specs">15mm | Quarter Turn | Chrome</div>
+                    <div class="product-footer">
+                        <span class="price">₹380</span>
+                        <button class="btn-order" onclick="order('Ruba Bib Cock 15mm', '380')">Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>18+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>2</h3>
+                <p>Min Quote Time</p>
+            </div>
+            <div class="stat-item">
+                <h3>30</h3>
+                <p>Min Delivery</p>
+            </div>
+            <div class="stat-item">
+                <h3>5000+</h3>
+                <p>Happy Customers</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Visit Prakash Hardwares</h2>
+                <p>Pallikaranai's most trusted hardware store since 2005</p>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Address</strong>
+                        <p>No.19A Velachery Main Road, Pallikaranai, Chennai - 600100</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 70101 00103 | 044-48587802</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp Orders</strong>
+                        <p>+91 70101 00103 (Instant Replies)</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Working Hours</strong>
+                        <p>Mon-Sat: 9AM - 9PM | Sun: 9AM - 2PM</p>
+                    </div>
+                </div>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px; text-align: center;">
+                <i class="fas fa-map-marked-alt" style="font-size: 5rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <h3>Service Areas</h3>
+                <p style="margin: 1rem 0;">Free Delivery: Pallikaranai, Velachery, Medavakkam, Perumbakkam</p>
+                <p>Paid Delivery: OMR, Sholinganallur, Tambaram</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Prakash Hardwares Pallikaranai. GST: 33BOLPA3494Q1ZG</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Different from other Prakash Hardwares in Chennai | Instant Quotes | Live Stock</p>
+    </footer>
+
+    <a href="https://wa.me/917010100103" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Calculator Logic
+        document.getElementById('projectType').addEventListener('change', calculate);
+        document.getElementById('areaSize').addEventListener('input', calculate);
+        document.getElementById('quality').addEventListener('change', calculate);
+
+        function calculate() {
+            const type = document.getElementById('projectType').value;
+            const area = parseFloat(document.getElementById('areaSize').value) || 0;
+            const quality = parseFloat(document.getElementById('quality').value);
+
+            const rates = { paint: 25, plumbing: 150, electrical: 80, tiles: 45 };
+            const total = Math.round(area * rates[type] * quality);
+
+            document.getElementById('estimate').textContent = total > 0 ? '₹' + total.toLocaleString() : '₹0';
+        }
+
+        function sendQuote() {
+            const type = document.getElementById('projectType').options[document.getElementById('projectType').selectedIndex].text;
+            const area = document.getElementById('areaSize').value;
+            const estimate = document.getElementById('estimate').textContent;
+
+            if (!area) { alert('Please enter area size'); return; }
+
+            const msg = `Hi Prakash Hardwares,%0A%0AI need a quote for:%0A📋 ${type}%0A📐 Area: ${area} sq ft%0A💰 Estimated: ${estimate}%0A%0APlease confirm.`;
+            window.open(`https://wa.me/917010100103?text=${msg}`, '_blank');
+        }
+
+        // Product Filter
+        function filter(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Order on WhatsApp
+        function order(name, price) {
+            const msg = `Hi Prakash Hardwares,%0A%0AI want to order:%0A📦 ${name}%0A💰 ₹${price}%0A%0AIs this available?`;
+            window.open(`https://wa.me/917010100103?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>1
